@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Boot Club — 5-a-side turbo soccer</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #07130c;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #game {
+    display: block;
+    background: #2fae4e;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+    cursor: crosshair;
+    image-rendering: auto;
+  }
+  #fallback {
+    display: none;
+    color: #f5f1e6;
+    max-width: 560px;
+    padding: 24px;
+    font-size: 17px;
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<p id="fallback">Golden Boot Club needs JavaScript and a canvas-capable browser to play.</p>
+<script type="module" src="./src/main.js"></script>
+<script>
+  // If modules fail to load (an old browser, a blocked file), say so plainly.
+  window.addEventListener('error', function (e) {
+    if (e && e.message && String(e.message).indexOf('module') !== -1) {
+      document.getElementById('fallback').style.display = 'block';
+    }
+  }, true);
+</script>
+</body>
+</html>
